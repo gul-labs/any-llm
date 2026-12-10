@@ -33,14 +33,14 @@
     "build": "tsup"
   },
   "peerDependencies": {
-    "@google/genai": "^3.6.1",
+    "@google/genai": "^3.7.0",
     "@gullabs/core": "workspace:*",
     "@gullabs/google": "workspace:*",
     "@gullabs/xai": "workspace:*",
     "openai": "^7"
   },
   "devDependencies": {
-    "@google/genai": "^3.6.1",
+    "@google/genai": "^3.7.0",
     "@gullabs/core": "workspace:*",
     "@gullabs/google": "workspace:*",
     "@gullabs/xai": "workspace:*",
