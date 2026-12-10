@@ -36,11 +36,11 @@
     "zod": "^4.6.7"
   },
   "peerDependencies": {
-    "@google/genai": "^3.6.1",
+    "@google/genai": "^3.7.0",
     "@gullabs/core": "workspace:*"
   },
   "devDependencies": {
-    "@google/genai": "^3.6.1",
+    "@google/genai": "^3.7.0",
     "@gullabs/core": "workspace:*",
     "@gullabs/testing": "workspace:*"
   },
