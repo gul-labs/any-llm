@@ -5,7 +5,7 @@ updates:
     schedule:
       interval: 'weekly'
     open-pull-requests-limit: 10
-    # typescript-eslint 8.72 still declares `typescript: >=4.8.4 <6.1.0`.
+    # typescript-eslint 8.76 still declares `typescript: >=4.8.4 <6.1.0`.
     # Hold TypeScript on 6.x until the lint toolchain supports 7.
     ignore:
       - dependency-name: 'typescript'
