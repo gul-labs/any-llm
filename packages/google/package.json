@@ -40,7 +40,7 @@
     "@gullabs/core": "workspace:*"
   },
   "devDependencies": {
-    "@google/genai": "^3.6.1",
+    "@google/genai": "^3.11.0",
     "@gullabs/core": "workspace:*",
     "@gullabs/testing": "workspace:*"
   },
