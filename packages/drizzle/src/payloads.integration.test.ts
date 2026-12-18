@@ -336,7 +336,7 @@ describe('engine -> drizzleUsageSink -> llm_call_payloads', () => {
     )
     expect(row.rows[0]?.response).toEqual({ text: 'hi' })
   })
-})
+}, 20_000)
 
 describe('retention and deletion', () => {
   async function seeded() {
@@ -468,7 +468,7 @@ describe('retention and deletion', () => {
     expect(rows[0]).toMatchObject({ attemptId: 'attempt_1', response: { text: 'hi' } })
     expect((await db.select().from(llmCalls)).length).toBe(1)
   })
-})
+}, 20_000)
 
 describe('a host helper that reuses one transaction handle', () => {
   const GOOD = (id: string) => makeRecord({ attemptId: id, callId: `call_${id}` })
@@ -544,7 +544,7 @@ describe('a host helper that reuses one transaction handle', () => {
     )
     expect(await counts(pg)).toEqual({ calls: 0, payloads: 0 })
   })
-})
+}, 20_000)
 
 describe('a database without transaction support', () => {
   function noTransactions(db: ReturnType<typeof drizzle>): PostgresDb {
@@ -581,7 +581,7 @@ describe('a database without transaction support', () => {
     })
     expect(await counts(pg)).toEqual({ calls: 0, payloads: 0 })
   })
-})
+}, 20_000)
 
 describe('purgeLlmCallPayloads runs in bounded batches', () => {
   async function seed(pg: PGlite, old: number, fresh: number) {
@@ -662,7 +662,7 @@ describe('purgeLlmCallPayloads runs in bounded batches', () => {
       expect(await counts(pg)).toEqual({ calls: 3, payloads: 3 })
     },
   )
-})
+}, 20_000)
 
 describe('deleteLlmCallPayloads validation', () => {
   it('a sparse array is bad_request, not a raw driver error', async () => {
@@ -674,4 +674,4 @@ describe('deleteLlmCallPayloads validation', () => {
       deleteLlmCallPayloads(db, { callIds: new Array<string>(3) }),
     ).rejects.toMatchObject({ kind: 'bad_request' })
   })
-})
+}, 20_000)

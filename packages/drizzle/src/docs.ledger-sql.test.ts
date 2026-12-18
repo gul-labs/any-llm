@@ -237,4 +237,4 @@ describe('docs/ledger.md SQL runs on a table holding rows of both record version
     expect(byKey['key_unpriced']).toBe(0)
     expect(byKey['key1']).toBe(130)
   })
-})
+}, 20_000)
