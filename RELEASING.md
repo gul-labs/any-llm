@@ -4,7 +4,7 @@ This monorepo uses [Changesets](https://github.com/changesets/changesets) for ve
 
 ## Provenance
 
-Provenance comes from [npm trusted publishing](https://docs.npmjs.com/trusted-publishers). The Release job requests `id-token: write`; on every publish pnpm exchanges the Actions OIDC token for a short-lived publish credential and attaches a provenance attestation from it. Each package needs a trusted publisher configured on npmjs.com (package → Settings → Trusted Publisher → GitHub Actions, organization `gul-labs`, repository `any-llm`, workflow `release.yml`). A package without one still publishes through the `NPM_TOKEN` fallback, but **without** provenance.
+Provenance comes from [npm trusted publishing](https://docs.npmjs.com/trusted-publishers). The Release job requests `id-token: write`; on every publish pnpm exchanges the Actions OIDC token for a short-lived publish credential and attaches a provenance attestation from it. Each package needs a trusted publisher configured on npmjs.com (package → Settings → Trusted Publisher → GitHub Actions, organization `gul-labs`, repository `any-llm`, workflow `release.yml`). A package without one cannot publish from the workflow (see "First publish of a new package").
 
 There is no `NPM_CONFIG_PROVENANCE` setting. pnpm 11 publishes natively and reads `provenance` only from the `--provenance` CLI flag, not from the environment or `.npmrc`, and `changeset publish` does not pass that flag. This is why `@gullabs/*` 0.14.0 (the first pnpm 11 release) shipped without attestations while 0.13.x has them.
 
@@ -32,11 +32,11 @@ Registry provenance validation is not exercised by `npm publish --dry-run`. A re
 
 Changesets publishes in dependency order, one chunk at a time: `@gullabs/core` first, the provider packages after it, and the packages that depend on a provider (`@gullabs/any-llm`, `@gullabs/testing`) after those. Packages inside a chunk may publish concurrently. When any package in a chunk fails, the run stops after that chunk: its siblings that succeeded stay published (published versions are immutable, nothing is rolled back) and **no later chunk is published**. So a provider package that fails leaves `@gullabs/any-llm` and `@gullabs/testing` at the previous version. That state is consistent for hosts (each published package pins core at its own version, and the facade still resolves the previous release as a set), but the release is incomplete.
 
-Reconcile before acting: `npm view @gullabs/<pkg> version` for every package in the table below, and `git ls-remote --tags origin` for the release tags (`@gullabs/<pkg>@<version>`). Report which versions and tags exist. Once the cause is fixed (an expired or under-scoped `NPM_TOKEN`, a missing trusted publisher, a metadata error), re-run the Release workflow: `changeset publish` skips versions already on the registry and publishes only the missing ones. A failed run may end before its tags are pushed, and a re-run does not publish, and so may not tag, a version that is already on the registry: after the re-run, compare the two lists again and, for each published version that still has no tag, create the tag on the release commit and push it (`git tag '@gullabs/<pkg>@<version>' <release-commit> && git push origin '@gullabs/<pkg>@<version>'`). Do not bump versions or publish by hand to paper over the gap.
+Reconcile before acting: `npm view @gullabs/<pkg> version` for every package in the table below, and `git ls-remote --tags origin` for the release tags (`@gullabs/<pkg>@<version>`). Report which versions and tags exist. Once the cause is fixed (a missing trusted publisher, a package that does not exist on the registry yet, a metadata error), re-run the Release workflow: `changeset publish` skips versions already on the registry and publishes only the missing ones. A failed run may end before its tags are pushed, and a re-run does not publish, and so may not tag, a version that is already on the registry: after the re-run, compare the two lists again and, for each published version that still has no tag, create the tag on the release commit and push it (`git tag '@gullabs/<pkg>@<version>' <release-commit> && git push origin '@gullabs/<pkg>@<version>'`). Do not bump versions or publish by hand to paper over the gap.
 
 ### First publish of a new package
 
-A trusted publisher can only be configured on npmjs.com for a package that already exists. A package's first release therefore publishes through the `NPM_TOKEN` fallback and carries **no provenance attestation**. Whether the token is allowed to create a new package in the `@gullabs` scope cannot be checked from outside the workflow before the Version PR merges. If it is not, the new package fails and the run stops as described under "A partial publish": the packages in earlier chunks and its successful siblings are published, the later chunk is not. Report it, fix the token, and re-run Release; do not work around it. After the first publish, configure the package's trusted publisher so later releases carry an attestation. `@gullabs/openai` is in this position for its first release (0.18.0).
+A trusted publisher can only be configured on npmjs.com for a package that already exists, and OIDC trusted publishing cannot create a package. The Release workflow therefore cannot publish a package's first version: it fails for that package and the run stops as described under "A partial publish". No publish token is used or minted to get around this. The owner publishes the first version by hand from the release commit (build and pack it from that commit, then `npm publish --access public` with the owner's own 2FA login), configures the package's trusted publisher (package → Settings → Trusted Publisher → GitHub Actions, organization `gul-labs`, repository `any-llm`, workflow `release.yml`), and then re-runs the failed Release workflow so `changeset publish` publishes the remaining packages and skips the versions already on the registry. Do this before merging a Version PR that adds a new package where possible. `@gullabs/openai` is in this position for its first release (0.18.0).
 
 ## Release security
 
@@ -72,7 +72,7 @@ Each must install, resolve exactly one `@gullabs/core` copy, load under ESM and 
 3. **Let the `Release` workflow run after `main` CI succeeds.** `.github/workflows/release.yml` is triggered by a successful `CI` workflow run on `main`.
 4. **Changesets decides whether to version or publish:**
    - Pending `.changeset/*.md` files → `changesets/action` opens a "Version Packages" PR.
-   - Versions already bumped and no pending changesets → `changesets/action` runs `pnpm release` and publishes unpublished versions (trusted publishing via OIDC, `NPM_TOKEN` as fallback).
+   - Versions already bumped and no pending changesets → `changesets/action` runs `pnpm release` and publishes unpublished versions (trusted publishing via OIDC).
 
 The changelog generator is `.changeset/changelog.mjs`: the default one, except that a dependent package gets no "Updated dependencies [hash]" line. The ten packages are one fixed group with an exact core peer, so every changeset "updates" every package, and a line per changeset that names no change would bury the real entries.
 
@@ -143,30 +143,6 @@ All packages are published to the `@gullabs` scope with `publishConfig.access = 
 | `@gullabs/claude-cli` | https://www.npmjs.com/package/@gullabs/claude-cli |
 | `@gullabs/codex-cli`  | https://www.npmjs.com/package/@gullabs/codex-cli  |
 
-## Required repository secret
+## Repository secrets
 
-| Secret      | Description                                                                                                                                                     |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NPM_TOKEN` | npm automation token with publish access to the `@gullabs` scope. Generate at https://www.npmjs.com/settings → Access Tokens → Generate New Token → Automation. |
-
-`GITHUB_TOKEN` is provided by GitHub Actions and passed to `changesets/action` as `github-token` (v2 no longer reads it from the environment). `NPM_TOKEN` is the fallback for packages without a trusted publisher; once all ten have one, it can be deleted.
-
-## Manual release (emergency)
-
-```bash
-pnpm -r build
-pnpm version-packages
-changeset publish   # requires npm login on this machine
-```
-
-Prefer CI. A laptop publish will not attach the same provenance as the Actions OIDC identity.
-
-Some pre-open-source CHANGELOG entries were later anonymized in-repo. The repo CHANGELOG is canonical; older GitHub Releases and already-published npm tarballs are historical snapshots.
-
-## Snapshot / pre-releases
-
-```bash
-pnpm changeset pre enter alpha
-# ... commit changesets as normal ...
-pnpm changeset pre exit   # when ready to graduate
-```
+Publishing relies on no stored npm credential. `GITHUB_TOKEN` is provided by GitHub Actions and passed to `changesets/action` as `github-token` (v2 no longer reads it from the environment); npm access comes from the OIDC token exchange described under "Provenance".

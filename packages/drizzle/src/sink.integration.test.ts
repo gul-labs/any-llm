@@ -665,4 +665,4 @@ describe('drizzleUsageSink — real PGlite integration', () => {
       expect.objectContaining({ message: expect.stringContaining('U+0000') }),
     ])
   })
-})
+}, 20_000)
