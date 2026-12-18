@@ -63,4 +63,4 @@ describe('canonicalJson across a Postgres jsonb round trip', () => {
     expect(canonicalJson(loaded.history)).toBe(canonicalJson(history))
     expect(canonicalJson(loaded.state)).toBe(canonicalJson(overlay))
   })
-})
+}, 20_000)

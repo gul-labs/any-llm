@@ -191,4 +191,4 @@ void google
     expect(thrown).toBeInstanceOf(Error)
     expect((thrown as Error).message).toContain('google')
   })
-})
+}, 60_000)

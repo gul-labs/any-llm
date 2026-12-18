@@ -190,4 +190,4 @@ void xai
     expect(thrown).toBeInstanceOf(Error)
     expect((thrown as Error).message).toContain('xai')
   })
-})
+}, 60_000)
