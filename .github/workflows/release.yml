@@ -142,7 +142,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
         env:
           # Retained as the auth fallback until trusted publishing is confirmed
-          # working for all nine packages. pnpm prefers OIDC over a static token
+          # working for all ten packages. pnpm prefers OIDC over a static token
           # when both are available, so this does not suppress provenance.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
