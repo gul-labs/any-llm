@@ -3978,7 +3978,7 @@ snapshot, and several smaller gaps. What changed:
 9. xAI's inline-image size ignores base64 line breaks, and Gemini's request-size check no longer allocates
    an encoded copy of each text part.
 
-**Amended 2026-12-17:** the repository now develops and runs CI on Node 26.15.0 (`.nvmrc`, `@types/node` 26). The root `engines` is `^24.11.0 || >=26`, so 24 stays supported for tooling; the published packages stay on `>=22.12.0`, and the `node-matrix` job still runs the tests on 22.12.0 and 24.x.
+**Amended 2026-12-17:** the repository now develops and runs CI on Node 26.15.1 (`.nvmrc`, `@types/node` 26). The root `engines` is `^24.11.0 || >=26`, so 24 stays supported for tooling; the published packages stay on `>=22.12.0`, and the `node-matrix` job still runs the tests on 22.12.0 and 24.x.
 
 ---
 
