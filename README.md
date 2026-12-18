@@ -217,7 +217,7 @@ Published on npm under `@gullabs`, Apache-2.0, Node `>=22.12.0`.
 
 ## Runtimes
 
-**Node `>=22.12.0`** is what every package declares in `engines` and what CI runs (22.12.0 and 24; the repository's own tooling needs Node 24). Nothing in the code needs a newer Node.
+**Node `>=22.12.0`** is what every package declares in `engines` and what CI tests (22.12.0, 24 and 26; the repository develops on Node 26 and its tooling needs Node 24.11 or newer). Nothing in the code needs a newer Node.
 
 | Packages                                                                                                                        | Runtime                                                                                                                                                                                                                                                                                                                                                                      |
 | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

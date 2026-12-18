@@ -69,7 +69,7 @@ jobs:
           REQUIRE_LUA: '1'
 
   # The packages declare `engines.node >=22.12.0`, so the tests run on that floor and on
-  # the current Node 24, not only on the .nvmrc version `verify` uses. pnpm and the lint
+  # Node 24 (still supported), in addition to the .nvmrc Node 26 that `verify` uses. pnpm and the lint
   # toolchain need a newer Node than the floor, so install and build with the .nvmrc Node,
   # then switch to the matrix Node and run the checks with `node` directly: the build output
   # and the tests are what must work on the declared floor, not the package manager.
