@@ -40,7 +40,7 @@
     "openai": "^7"
   },
   "devDependencies": {
-    "@google/genai": "^3.11.0",
+    "@google/genai": "^3.11.1",
     "@gullabs/core": "workspace:*",
     "@gullabs/google": "workspace:*",
     "@gullabs/xai": "workspace:*",
