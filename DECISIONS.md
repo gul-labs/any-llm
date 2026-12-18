@@ -4501,7 +4501,7 @@ ordinary-input subtraction, `parallel_tool_calls`, the error body shape, snapsho
 - Every cost from this package rests on documentation; a call with cache writes, or near the band edge, is
   `estimated`, and a response that echoes no tier is unpriced, until probes settle the open items.
 - The first publish of `@gullabs/openai` has no trusted publisher yet (one can only be configured for an existing
-  package), so it uses the `NPM_TOKEN` fallback and carries no provenance attestation (RELEASING.md).
+  package), so the owner publishes it by hand and then configures the trusted publisher; the first version carries no provenance attestation (RELEASING.md).
 
 ---
 
