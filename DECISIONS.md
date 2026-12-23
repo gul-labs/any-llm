@@ -4635,3 +4635,6 @@ page), and announced that from 2026-12-01 requests to `gemini-2.5-pro` and `gemi
 - Everything Gemini 4 rests on documentation until probed; the BACKLOG lists each probe that would widen a
   schema (schema + Search, Search + flex, the JSON Schema profile, the grounding token share, the
   general-reference fields `stopSequences` and `safetySettings`) and the live confirmation of `store: false`.
+
+**Amendment 2026-12-23:** the `@google/genai` floor is `^3.12.0` for `@gullabs/google`, `@gullabs/testing` and
+`@gullabs/any-llm` alike, so a host resolves one SDK copy. The wire tests run on 3.12.

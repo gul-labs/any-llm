@@ -6,7 +6,7 @@ Only [@atifgul99](https://github.com/atifgul99) can push or merge to `main`. Eve
 
 ## Dev setup
 
-Use the pinned Node 26.15.1 for development (the build toolchain requires `^24.11.0 || >=26`). Published packages support Node `>=22.12.0`, and CI runs on Node 26 and runs the tests on 22.12.0 and 24 as well. Package manager is **pnpm 12.29.0** (see `packageManager` in the root `package.json`). pnpm settings — overrides, peer-dependency behavior, and build approvals — live in `pnpm-workspace.yaml`. Its `ignoreWorkspaceCycles` setting declares the intentional dev-only cycles between provider tests and shared fakes; published entry points do not import the testing package.
+Use the pinned Node 26.15.1 for development (the build toolchain requires `^24.11.0 || >=26`). Published packages support Node `>=22.12.0`, and CI runs on Node 26 and runs the tests on 22.12.0 and 24 as well. Package manager is **pnpm 12.30.1** (see `packageManager` in the root `package.json`). pnpm settings — overrides, peer-dependency behavior, and build approvals — live in `pnpm-workspace.yaml`. Its `ignoreWorkspaceCycles` setting declares the intentional dev-only cycles between provider tests and shared fakes; published entry points do not import the testing package.
 
 ```bash
 pnpm install
@@ -20,6 +20,16 @@ pnpm format:check   # Prettier
 pnpm quality        # build + format:check + lint + typecheck + check:docs + check:packages + test:runtime + test:scripts + test:audit-gate + test (same gate CI runs)
 pnpm example        # network-free end-to-end demo
 ```
+
+## Dependency holds
+
+Dependencies track the latest stable release. New releases wait out a cooldown (major 7 days, minor 3, patch 1) before adoption. Current holds, rechecked at every refresh:
+
+| Package             | Held at | Reason                                | Released when                            |
+| ------------------- | ------- | ------------------------------------- | ---------------------------------------- |
+| `typescript`        | 6.0.3   | `typescript-eslint` supports `<6.1.0` | the lint toolchain supports TypeScript 7 |
+| `openai`            | 7.80.0  | 7.81 and 7.82 are inside the cooldown | 2026-12-26                               |
+| `typescript-eslint` | 8.76.0  | 8.77.0 is inside the cooldown         | 2026-12-24                               |
 
 ## Principles
 

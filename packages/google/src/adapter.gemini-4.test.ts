@@ -14,7 +14,7 @@
  *   warning, grounding per query and estimated even at zero queries.
  * - Function calling with signed replay on the wire.
  *
- * Wire tests run the real `@google/genai` 3.6.1 on a stubbed `fetch`; the
+ * Wire tests run the real `@google/genai` 3.12 on a stubbed `fetch`; the
  * response bodies are built in the documented REST shape, not captured.
  */
 

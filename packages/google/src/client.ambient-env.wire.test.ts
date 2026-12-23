@@ -1,8 +1,8 @@
 /**
  * The SDK client is pinned, so no ambient setting moves a call (real
- * `@google/genai` 3.6.1, stubbed `fetch`, no network).
+ * `@google/genai` 3.12, stubbed `fetch`, no network).
  *
- * The 3.6.1 constructor reads these variables when the matching option is not
+ * The SDK constructor reads these variables when the matching option is not
  * passed: `GOOGLE_GENAI_USE_ENTERPRISE` / `GOOGLE_GENAI_USE_VERTEXAI` (backend),
  * `GOOGLE_GENAI_API_VERSION` (version, new in 3.0.0 together with the `v1`
  * default), `GOOGLE_GEMINI_BASE_URL` / `GOOGLE_VERTEX_BASE_URL` (base URL),
@@ -123,7 +123,7 @@ function request(): ResolvedRequest {
 }
 
 describe('pinned SDK client under hostile ambient settings', () => {
-  it('control: the environment above does move an unpinned 3.6.1 client', () => {
+  it('control: the environment above does move an unpinned 3.12 client', () => {
     const bare = new GoogleGenAI({ apiKey: CALLER_KEY })
     expect(bare.vertexai).toBe(true)
   })

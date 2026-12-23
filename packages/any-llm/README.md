@@ -83,7 +83,7 @@ Registered Google ids: `gemini-2.5-flash-lite`, `gemini-3.1-pro-preview`, `gemin
 Gemini 4 models do not admit `effort: 'none'`; `xhigh` is admitted on `gemini-4-neon` and
 `gemini-4-hydrogen` only. The Gemini 4 contract is documented, not live-verified (ADR-048).
 `gemini-3-flash-preview`, `gemini-3.5-flash` and the ids removed on 2026-11-20 (ADR-048) do not
-resolve. The peer is `@google/genai ^3.6.1`.
+resolve. The peer is `@google/genai ^3.12.0`.
 
 ## Key exports
 
