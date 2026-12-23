@@ -1,5 +1,11 @@
 # @gullabs/testing
 
+## 0.18.1
+
+### Patch Changes
+
+- a395edb: Raise the `@google/genai` floor to `^3.12.0` (the peer of `@gullabs/google` and `@gullabs/testing`, the dependency of `@gullabs/any-llm`). A host pinned below 3.12.0 must upgrade it.
+
 ## 0.18.0
 
 ### Minor Changes
