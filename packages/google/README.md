@@ -8,7 +8,7 @@ Gemini provider adapter for any-llm. A thin mapping layer over `@google/genai` t
 pnpm add @gullabs/google @gullabs/core @google/genai
 ```
 
-**Peer dependency:** `@google/genai ^3.6.1` (the version the wire tests run on; the client is pinned to the Developer API at `v1beta`, see ADR-019)
+**Peer dependency:** `@google/genai ^3.12.0` (the version the wire tests run on; the client is pinned to the Developer API at `v1beta`, see ADR-019)
 
 ## Key exports
 
@@ -545,7 +545,7 @@ is deep-frozen.
 
 ## SDK 3, no automatic continuation, the request-level logging override
 
-The peer is `@google/genai ^3.6.1`. The SDK client is built with the call's API key, `vertexai: false`,
+The peer is `@google/genai ^3.12.0`. The SDK client is built with the call's API key, `vertexai: false`,
 `apiVersion: 'v1beta'` and the Developer API base URL, so no ambient setting moves a call:
 `GOOGLE_GENAI_API_VERSION` (SDK 3.0.0 made `v1` the default, where explicit caching does not exist),
 `GOOGLE_GENAI_USE_VERTEXAI` / `GOOGLE_GENAI_USE_ENTERPRISE`, `GOOGLE_GEMINI_BASE_URL` and the SDK's key

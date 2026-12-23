@@ -530,7 +530,7 @@ Core imports no ORM; a host with a different store implements `UsageSink` direct
 
 ## Google adapter (`@gullabs/google`)
 
-- `geminiAdapter(): ProviderAdapter` over `@google/genai` (peerDep `^3.6.1`), API-key auth only (`{ apiKey }`
+- `geminiAdapter(): ProviderAdapter` over `@google/genai` (peerDep `^3.12.0`), API-key auth only (`{ apiKey }`
   passed per call; no Vertex support in v1 — see DESIGN.md). The SDK client is built with `vertexai: false`,
   `apiVersion: 'v1beta'` and the pinned Developer API base URL, so no environment variable moves a call
   (ADR-048).
