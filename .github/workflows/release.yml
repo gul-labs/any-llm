@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 20
     # FOUR conditions, and only the first was here. `workflow_run` is the
     # "pwn request" trigger: it runs in the BASE repo with full secrets
-    # (`NPM_TOKEN`, `contents: write`, `id-token: write`), and it fires for CI
+    # (`contents: write`, `id-token: write`), and it fires for CI
     # runs triggered by `pull_request` — which `ci.yml` accepts unrestricted,
     # so fork PRs included. The `branches: [main]` filter above does NOT help:
     # for a `workflow_run` it matches `head_branch`, and for a fork PR that is
@@ -30,8 +30,8 @@ jobs:
     # runs your commit — you control the tests, so it goes green. Release fires,
     # checks out `head_sha` (your commit), and runs `pnpm install
     # --frozen-lockfile` with your lockfile and `pnpm -r build` with your
-    # `tsup.config.ts`. That is arbitrary code execution in a job holding the
-    # publish token, and `changeset publish` will then upload whatever it built
+    # `tsup.config.ts`. That is arbitrary code execution in a job that can
+    # mint a publish token, and `changeset publish` will then upload whatever it built
     # as `@gullabs/*`.
     #
     # `event == 'push'` is the load-bearing one: a PR-triggered CI run can never
@@ -140,9 +140,3 @@ jobs:
           pr-title: 'chore: version packages'
           commit-message: 'chore: version packages'
           github-token: ${{ secrets.GITHUB_TOKEN }}
-        env:
-          # Retained as the auth fallback until trusted publishing is confirmed
-          # working for all ten packages. pnpm prefers OIDC over a static token
-          # when both are available, so this does not suppress provenance.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
