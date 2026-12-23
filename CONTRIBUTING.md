@@ -23,13 +23,11 @@ pnpm example        # network-free end-to-end demo
 
 ## Dependency holds
 
-Dependencies track the latest stable release. New releases wait out a cooldown (major 7 days, minor 3, patch 1) before adoption. Current holds, rechecked at every refresh:
+Dependencies track the latest stable release, once it is 24 hours old (a security fix need not wait). Current holds, rechecked at every refresh:
 
-| Package             | Held at | Reason                                | Released when                            |
-| ------------------- | ------- | ------------------------------------- | ---------------------------------------- |
-| `typescript`        | 6.0.3   | `typescript-eslint` supports `<6.1.0` | the lint toolchain supports TypeScript 7 |
-| `openai`            | 7.80.0  | 7.81 and 7.82 are inside the cooldown | 2026-12-26                               |
-| `typescript-eslint` | 8.76.0  | 8.77.0 is inside the cooldown         | 2026-12-24                               |
+| Package      | Held at | Reason                                | Released when                            |
+| ------------ | ------- | ------------------------------------- | ---------------------------------------- |
+| `typescript` | 6.0.3   | `typescript-eslint` supports `<6.1.0` | the lint toolchain supports TypeScript 7 |
 
 ## Principles
 
