@@ -341,8 +341,8 @@ importers:
         specifier: workspace:*
         version: link:../testing
       openai:
-        specifier: ^7.81.0
-        version: 7.81.0(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.4)(zod@4.6.7)
+        specifier: ^7.82.1
+        version: 7.82.1(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.4)(zod@4.6.7)
 
   packages/quota:
     devDependencies:
@@ -365,8 +365,8 @@ importers:
         specifier: workspace:*
         version: link:../xai
       openai:
-        specifier: ^7.81.0
-        version: 7.81.0(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.4)(zod@4.6.7)
+        specifier: ^7.82.1
+        version: 7.82.1(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.4)(zod@4.6.7)
 
   packages/xai:
     dependencies:
@@ -381,8 +381,8 @@ importers:
         specifier: workspace:*
         version: link:../testing
       openai:
-        specifier: ^7.81.0
-        version: 7.81.0(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.4)(zod@4.6.7)
+        specifier: ^7.82.1
+        version: 7.82.1(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.4)(zod@4.6.7)
 
 packages:
 
@@ -1851,8 +1851,8 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  openai@7.81.0:
-    resolution: {integrity: sha512-rctniRK4fzOiFhx5Gr8BncmeUOyeSdh6r4nF+yyGO9QSJnVv7eQjOlPhdB/srJ+89cu8W/OxOCYbQvUydsEhlw==}
+  openai@7.82.1:
+    resolution: {integrity: sha512-wp8iUrN4FgrT591fiB1LRBJ8DA30R3cO2CfCpBoARePYtbtVz4u3jTTqY7q5FRdC2w/ZK8fpRPDBn2ZhjfOEtA==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@aws-sdk/credential-provider-node': '>=3.972.0 <4'
@@ -3601,7 +3601,7 @@ snapshots:
 
   obug@3.0.0: {}
 
-  openai@7.81.0(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.4)(zod@4.6.7):
+  openai@7.82.1(google-auth-library@10.9.1(supports-color@7.2.0))(ws@8.23.4)(zod@4.6.7):
     optionalDependencies:
       google-auth-library: 10.9.1(supports-color@7.2.0)
       ws: 8.23.4
