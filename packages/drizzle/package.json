@@ -44,7 +44,7 @@
     "@types/pg": "^8.23.1",
     "drizzle-orm": "^0.45.4",
     "pg": "^8.23.1",
-    "postgres": "^4.3.0"
+    "postgres": "^4.4.0"
   },
   "engines": {
     "node": ">=22.12.0"
